@@ -1,136 +1,183 @@
-'use client';
+"use client";
+import React from "react";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { FiCalendar, FiUser, FiArrowRight, FiTag } from "react-icons/fi";
 
-import { useEffect, useState } from 'react';
-import Image from 'next/image';
-import Head from 'next/head';
+const articles = [
+  {
+    title: "Visite pédagogique de l’Institut d’Optique et de Mécanique de Précision au CTIME",
+    date: "2024-11-15",
+    author: "Admin",
+    category: "Éducation",
+    img: "/visite.png",
+    description: "Nous avons eu le plaisir d’accueillir au CTIME un groupe d’étudiants accompagnés de leurs professeurs pour une visite technique immersive. Au programme : démonstrations d’essais mécaniques, métrologie appliquée et rétro-ingénierie."
+  },
+  {
+    title: "Inauguration du complexe FONDERIE EURO MOTEUR",
+    date: "2024-10-30",
+    author: "Admin",
+    category: "Industrie",
+    img: "/1730887992495-imageonline.co-merged.jpg",
+    description: "Le CTIME a pris part en tant que partenaire technique à l'inauguration du complexe FONDERIE EURO MOTEUR à MAGRA. Un complexe majeur d'une capacité de 10 000 T/An dédié aux véhicules industriels."
+  },
+  {
+    title: "Salon international de la sous-traitance industrielle",
+    date: "2024-10-15",
+    author: "Admin",
+    category: "Événement",
+    img: "/ALGEST 2024.jpg",
+    description: "Présence remarquée du CTIME au salon ALGEST 2024 pour accompagner les acteurs de la sous-traitance industrielle algérienne."
+  },
+  {
+    title: "Programme PADICA",
+    date: "2024-05-12",
+    author: "Admin",
+    category: "Coopération",
+    img: "/437523900_416316127824869_7814901483781890104_n-imageonline.co-merged.jpg",
+    description: "Visite de travail des représentants de l'Union Européenne au CTIME dans le cadre du programme d'appui à la diversification industrielle."
+  },
+  {
+    title: "Formation Introduction à la science des matériaux",
+    date: "2023-12-24",
+    author: "Admin",
+    category: "Formation",
+    img: "/IMG_3436-imageonline.co-merged.jpg",
+    description: "Session de formation intensive au niveau de l'INPED Boumerdas visant à renforcer les compétences techniques en science des matériaux."
+  },
+  {
+    title: "Participation à ALGEST 2023",
+    date: "2023-11-14",
+    author: "Admin",
+    category: "Événement",
+    img: "/mo7b.jpg",
+    description: "Le CTIME participe à la 8ème édition du salon international de la sous-traitance à la SAFEX Alger."
+  }
+];
 
-export default function Actualites() {
-  const [articles, setArticles] = useState([
-    {
-      title: "Visite pédagogique de l’Institut d’Optique et de Mécanique de Précision au CTIME",
-      date: "Actualités / Par admin",
-      img: "/visite.png",
-      description: "Nous avons eu le plaisir d’accueillir au CTIME un groupe d’étudiants accompagnés de leurs professeurs pour une visite technique immersive. Au programme : démonstrations d’essais mécaniques, étalonnage d’instruments de précision, métrologie appliquée et rétro-ingénierie. Une journée riche en échanges et en découvertes, qui illustre parfaitement notre engagement à rapprocher le monde académique de l’univers industriel."
-    },
-    {
-      title: "Inauguration du complexe FONDERIE EURO MOTEUR",
-      date: "Actualités / Par admin",
-      img: "/1730887992495-imageonline.co-merged.jpg",
-      description: "En date du 30 Octobre 2024 le CTIME a pris part en tant que partenaire technique à l'inauguration du complexe FONDERIE EURO MOTEUR au niveau de la zone industrielle de la commune de MAGRA - Wilaya de M'SILA. Le complexe est spécialisé dans la production de pièces pour divers véhicules industriels et engins, d'une capacité de 10 000 T/An et compte 200 salariés en majorité des jeunes. Le complexe est équipé de machines de production de dernière génération et d'un personnel technique."
-    },
-    {
-      title: "Salon international de la sous-traitance industrielle",
-      date: "Actualités / Par admin",
-      img: "/ALGEST 2024.jpg",
-      description: ""
-    },
-    {
-      title: "Programme PADICA",
-      date: "Actualités / Par admin",
-      img: "/437523900_416316127824869_7814901483781890104_n-imageonline.co-merged.jpg",
-      description: "Dans le cadre du programme PADICA, une visite de travail a été effectuée au niveau du CTIME par les représentants de Délégation de l'Union Européenne accompagnée par la Directrice Nationale du Programme."
-    },
-    {
-      title: "Formation Introduction à la science des matériaux organisée",
-      date: "Actualités / Par admin",
-      img: "/IMG_3436-imageonline.co-merged.jpg",
-      description: "Première session de formation intitulée: Introduction à la science des matériaux organisée par le CTIME dans le cadre du programme PADICA au niveau de l'INPED Boumerdas qui se déroulera du 24 au 26 Décembre 2023."
-    },
-    {
-      title: "Participation à ALGEST 2023",
-      date: "Actualités / Par admin",
-      img: "/mo7b.jpg",
-      description: "Le CTIME participera à la 8ème édition du salon international de la sous-traitance ALGEST 2023 qui se tiendra du 14 au 17 Novembre 2023 au niveau de la SAFEX (Pins Maritime) – ALGER."
-    },
-    {
-      title: "Étude de cas sur l'étalonnage avancé",
-      date: "Services : Métrologie dimensionnelle / Par admin",
-      img: "/150.jpg",
-      description: "En 2023, le CTIME a réalisé un projet d’étalonnage avancé des instruments de mesure pour un client majeur dans le secteur de l’énergie, garantissant des résultats précis et fiables."
-    },
-    {
-      title: "Formation en métrologie",
-      date: "Services : Métrologie dimensionnelle / Par admin",
-      img: "/151.jpg",
-      description: "Une série de formations sur les techniques modernes de métrologie a été organisée pour les professionnels du secteur. Le CTIME remercie tous les participants pour leur engagement."
-    },
-    {
-      title: "Journées techniques 2023",
-      date: "Actualités / Par admin",
-      img: "/152.jpg",
-      description: "Le CTIME a récemment participé aux journées techniques sur le développement des compétences locales organisées à Oran, mettant en avant les innovations dans le secteur industriel."
-    },
-    {
-      title: "Journée d’étude sur l’IA dans l’industrie",
-      date: "Actualités / Par admin",
-      img: "/153.jpg",
-      description: "Le 15 septembre 2023, le CTIME a participé à une journée d’étude sur l’utilisation de l’intelligence artificielle dans les processus industriels, organisée par le Ministère de l'Industrie."
-    },
-    {
-      title: "Services de mesure et d'inspection",
-      date: "Services : Métrologie dimensionnelle / Par admin",
-      img: "/154.png",
-      description: "Le CTIME continue d’offrir des services de mesure et d’inspection, avec des rapports détaillés pour toutes les tailles de pièces, que ce soit en laboratoire ou sur site."
-    },
-    {
-      title: "Rencontre sur les innovations technologiques",
-      date: "Actualités / Par admin",
-      img: "/155.jpg",
-      description: "Le 01 août 2023, le CTIME a participé à une rencontre sur les innovations technologiques organisée par l’Université de Constantine 3, favorisant les échanges entre chercheurs et industriels."
-    }
-  ]);
+const ArticleCard = ({ article, index }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.5, delay: index * 0.1 }}
+    viewport={{ once: true }}
+    className="group relative flex flex-col bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-[2rem] overflow-hidden hover:border-red-500/30 transition-all duration-500 shadow-2xl"
+  >
+    {/* Image Container */}
+    <div className="relative h-64 w-full overflow-hidden">
+      <img
+        src={article.img}
+        alt={article.title}
+        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
 
-  useEffect(() => {
-    const articles = document.querySelectorAll('.article');
-    articles.forEach((article, index) => {
-      article.style.opacity = 0;
-      article.style.transform = 'translateY(20px)';
-      setTimeout(() => {
-        article.style.opacity = 1;
-        article.style.transform = 'translateY(0)';
-        article.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
-      }, index * 200);
-    });
-  }, []);
+      {/* Category Badge */}
+      <div className="absolute top-4 left-4">
+        <span className="px-4 py-1.5 rounded-full bg-red-600 text-white text-xs font-bold tracking-widest uppercase shadow-lg shadow-red-600/30">
+          {article.category}
+        </span>
+      </div>
+    </div>
 
+    {/* Content */}
+    <div className="p-8 flex flex-col flex-grow">
+      <div className="flex items-center gap-4 text-gray-400 text-sm mb-4">
+        <div className="flex items-center gap-2">
+          <FiCalendar className="text-red-500" />
+          <span>{article.date}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <FiUser className="text-red-500" />
+          <span>{article.author}</span>
+        </div>
+      </div>
+
+      <h3 className="text-xl font-bold text-white mb-4 group-hover:text-red-400 transition-colors duration-300 leading-tight">
+        {article.title}
+      </h3>
+
+      <p className="text-gray-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+        {article.description}
+      </p>
+
+      <div className="pt-6 border-t border-white/5 flex items-center justify-between">
+        <button className="flex items-center gap-2 text-white font-semibold hover:text-red-500 transition-colors group/btn">
+          Plus de détails
+          <FiArrowRight className="group-hover/btn:translate-x-1 transition-transform" />
+        </button>
+        <div className="flex gap-2">
+          <FiTag className="text-gray-500" />
+        </div>
+      </div>
+    </div>
+
+    {/* Hover Glow */}
+    <div className="absolute -inset-px bg-gradient-to-br from-red-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+  </motion.div>
+);
+
+export default function ActualitesPage() {
   return (
-    <div className="bg-gradient-to-br from-[#b01614] via-gray-600 to-gray-900 p-10 min-h-screen mb-10">
-      <Head>
-        <title>Actualités - CTIME</title>
-        <meta name="description" content="Actualités et événements du CTIME." />
-      </Head>
+    <div className="min-h-screen relative pt-24 pb-16 px-6">
+      {/* Background */}
+      <div className="fixed inset-0 z-[-1] animated-gradient-bg opacity-30" />
+      <div className="fixed inset-0 z-[-1] particles-bg opacity-40" />
 
-      <main className="bg-white/10 shadow-xl rounded-lg p-6 border border-transparent max-w-3xl mx-auto">
-        <h1 className="text-5xl text-center font-extrabold text-white drop-shadow-lg mb-6">Actualités</h1>
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-20"
+        >
+          <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-6">
+            NOS <span className="bg-gradient-to-r from-red-400 to-red-600 bg-clip-text text-transparent">ACTUALITÉS</span>
+          </h1>
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            Suivez les derniers événements, innovations et partenariats stratégiques du CTIME.
+          </p>
+          <div className="h-1.5 w-32 bg-red-600 mx-auto rounded-full mt-8" />
+        </motion.div>
 
-        <div className="space-y-8">
+        {/* Featured Card (Optional first big card) */}
+        {/* For now, just the grid */}
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {articles.map((article, index) => (
-            <article
-              className="article bg-white/10 shadow-xl rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-red-500/50"
-              key={index}
-            >
-              <div className="relative w-full h-60">
-                <Image
-                  src={article.img}
-                  alt={article.title}
-                  layout="fill"
-                  objectFit="cover"
-                  className="rounded-t-lg"
-                />
-              </div>
-              <div className="p-6 text-center">
-                <h2 className="text-2xl font-semibold text-white mb-2">{article.title}</h2>
-                <p className="text-gray-200 text-sm mb-4">{article.date}</p>
-                <p className="text-gray-200">{article.description}</p>
-              </div>
-            </article>
+            <ArticleCard key={index} article={article} index={index} />
           ))}
         </div>
 
-        <footer className="text-center mt-10 text-gray-200">
-          <p className="text-lg font-semibold">CTIME - Centre Technique Industriel des Industries Mécaniques & Transformatrices des Métaux</p>
-        </footer>
-      </main>
+        {/* Newsletter / CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-24 p-12 rounded-[2.5rem] bg-gradient-to-r from-red-600/20 to-red-900/20 border border-red-500/20 backdrop-blur-xl text-center"
+        >
+          <h2 className="text-3xl font-black text-white mb-4">Restez informé</h2>
+          <p className="text-gray-300 mb-8 max-w-xl mx-auto">
+            Abonnez-vous à nos actualités pour recevoir les dernières nouvelles du pôle industriel directement dans votre boîte mail.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-lg mx-auto">
+            <input
+              type="email"
+              placeholder="votre@email.com"
+              className="px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-red-500/50 flex-grow"
+            />
+            <button className="px-8 py-4 bg-red-600 text-white font-bold rounded-2xl hover:bg-red-700 transition-all shadow-lg hover:shadow-red-500/40 transform hover:scale-105 active:scale-95">
+              S'inscrire
+            </button>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Orbs */}
+      <div className="absolute top-1/4 -left-24 w-96 h-96 bg-red-600/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-24 w-96 h-96 bg-blue-600/5 rounded-full blur-[120px] pointer-events-none" />
     </div>
   );
 }

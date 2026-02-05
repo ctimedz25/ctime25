@@ -1,9 +1,8 @@
 'use client';
 
-import SendEmail from "../../src/app/api/sendEmail";
 import { useState } from "react";
-import "@fontsource/montserrat";
-import "@fontsource/montserrat/700.css";
+import { motion } from "framer-motion";
+import { FiSend, FiPaperclip, FiCheckCircle } from "react-icons/fi";
 
 export default function Cantact_Two() {
   const [values, setValues] = useState({
@@ -14,11 +13,11 @@ export default function Cantact_Two() {
     number: '',
   });
   const [attachment, setAttachment] = useState(null);
-  const [btnText, setBtnText] = useState('Envoyer');
+  const [status, setStatus] = useState('idle'); // idle, loading, success, error
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setBtnText('Envoi en cours...');
+    setStatus('loading');
 
     try {
       const response = await fetch('/api/sendEmail', {
@@ -29,13 +28,21 @@ export default function Cantact_Two() {
 
       if (response.ok) {
         setAttachment(null);
-        console.log('Email envoyé avec succès');
-        setBtnText('Envoyé');
+        setValues({
+          firstname: '',
+          lastname: '',
+          email: '',
+          message: '',
+          number: '',
+        });
+        setStatus('success');
+        setTimeout(() => setStatus('idle'), 5000);
       } else {
-        console.error('Erreur lors de l\'envoi de l\'email:', response.statusText);
+        setStatus('error');
       }
     } catch (error) {
       console.error('Erreur:', error);
+      setStatus('error');
     }
   };
 
@@ -49,7 +56,6 @@ export default function Cantact_Two() {
       };
       reader.readAsDataURL(file);
     }
-    setBtnText('Envoyer');
   };
 
   const handleValues = (e) => {
@@ -62,90 +68,130 @@ export default function Cantact_Two() {
     }
   };
 
+  const inputClasses = "w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/50 transition-all duration-300 backdrop-blur-sm";
+  const labelClasses = "block text-sm font-semibold text-gray-400 mb-2 ml-1";
+
   return (
-    <div className="w-full flex justify-center items-center min-h-screen px-6">
-      <form
-        className="w-full max-w-[600px] p-6 bg-white/10 shadow-lg rounded-lg border border-transparent h-full min-h-[500px] flex flex-col justify-between overflow-hidden"
-        onSubmit={handleSubmit}
+    <div className="w-full flex justify-center items-center">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="w-full relative group"
       >
-        <div className="flex flex-col gap-4">
-          <div className="flex gap-4 w-full flex-col sm:flex-row">
-            <div className="w-full">
-              <label className="mb-2 text-sm font-bold block text-white">Prénom :</label>
+        {/* Glow behind form */}
+        <div className="absolute -inset-1 bg-gradient-to-r from-red-500/20 to-red-600/20 rounded-[2rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+        <form
+          className="relative w-full p-8 md:p-10 bg-white/[0.03] backdrop-blur-xl rounded-[2rem] border border-white/10 shadow-2xl flex flex-col gap-6"
+          onSubmit={handleSubmit}
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="space-y-1">
+              <label className={labelClasses}>Prénom</label>
               <input
                 type="text"
                 name="firstname"
-                className="rounded border-2 px-3 py-2 outline-none w-full border-gray-300"
-                placeholder="Entrez votre prénom"
+                className={inputClasses}
+                placeholder="Votre prénom"
                 value={values.firstname}
                 onChange={handleValues}
+                required
               />
             </div>
-            <div className="w-full">
-              <label className="mb-2 text-sm font-bold block text-white">Nom :</label>
+            <div className="space-y-1">
+              <label className={labelClasses}>Nom</label>
               <input
                 type="text"
                 name="lastname"
-                className="rounded border-2 px-3 py-2 outline-none w-full border-gray-300"
-                placeholder="Entrez votre nom"
+                className={inputClasses}
+                placeholder="Votre nom"
                 value={values.lastname}
                 onChange={handleValues}
+                required
               />
             </div>
           </div>
 
-          <div className="flex gap-4 w-full flex-col sm:flex-row">
-            <div className="w-full">
-              <label className="mb-2 text-sm font-bold block text-white">Email :</label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="space-y-1">
+              <label className={labelClasses}>Email</label>
               <input
                 type="email"
                 name="email"
-                className="rounded border-2 px-3 py-2 outline-none w-full border-gray-300"
-                placeholder="Entrez votre email"
+                className={inputClasses}
+                placeholder="votre@email.com"
                 value={values.email}
                 onChange={handleValues}
+                required
               />
             </div>
-            <div className="w-full">
-              <label className="mb-2 text-sm font-bold block text-white">Numéro :</label>
+            <div className="space-y-1">
+              <label className={labelClasses}>Téléphone</label>
               <input
                 type="text"
                 name="number"
-                className="rounded border-2 px-3 py-2 outline-none w-full border-gray-300"
-                placeholder="Entrez votre numéro"
+                className={inputClasses}
+                placeholder="Votre numéro"
                 value={values.number}
                 onChange={handleNumber}
               />
             </div>
           </div>
 
-          <div className="flex flex-col">
-            <label className="mb-2 text-sm font-bold block text-white">Message :</label>
+          <div className="space-y-1">
+            <label className={labelClasses}>Message</label>
             <textarea
               name="message"
-              className="border border-gray-300 rounded-md h-[120px] px-3 py-2 text-black w-full resize-none"
-              placeholder="Entrez votre message"
+              className={`${inputClasses} min-h-[150px] resize-none`}
+              placeholder="Comment pouvons-nous vous aider ?"
               value={values.message}
               onChange={handleValues}
+              required
             />
           </div>
 
-          <div className="flex flex-col">
-            <label className="mb-2 text-sm font-bold block text-white">Fichier :</label>
-            <input type="file" id="ff" onChange={handleFileChange} className="hidden" />
-            <label htmlFor="ff" className="cursor-pointer bg-gray-900 text-white px-4 py-2 rounded-md w-fit hover:bg-gray-600 transition duration-300">
-              Choisir un fichier
-            </label>
-          </div>
-        </div>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="relative w-full sm:w-auto">
+              <input type="file" id="contact-file" onChange={handleFileChange} className="hidden" />
+              <label
+                htmlFor="contact-file"
+                className="flex items-center gap-3 cursor-pointer px-6 py-3 rounded-2xl bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300 w-full sm:w-fit"
+              >
+                <FiPaperclip className="text-xl" />
+                <span className="text-sm font-medium">
+                  {attachment ? attachment.name : "Joindre un fichier"}
+                </span>
+              </label>
+            </div>
 
-        <button
-          type="submit"
-          className="bg-gray-900 font-bold rounded w-full mt-6 text-white px-4 py-2 hover:bg-gray-600 transition duration-300 ease-in-out"
-        >
-          {btnText}
-        </button>
-      </form>
+            <button
+              type="submit"
+              disabled={status === 'loading'}
+              className={`relative px-10 py-4 rounded-2xl font-bold flex items-center justify-center gap-3 transition-all duration-300 w-full sm:w-fit overflow-hidden
+                ${status === 'success' ? 'bg-green-500 text-white' : 'bg-gradient-to-r from-red-600 to-red-500 text-white hover:shadow-lg hover:shadow-red-500/40 hover:scale-105 active:scale-95'}
+                ${status === 'loading' ? 'opacity-70 cursor-not-allowed' : ''}
+              `}
+            >
+              {status === 'loading' && <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+              {status === 'success' ? (
+                <>
+                  <FiCheckCircle className="text-xl" /> Envoyé !
+                </>
+              ) : (
+                <>
+                  <FiSend className="text-xl" /> Envoyer
+                </>
+              )}
+            </button>
+          </div>
+
+          {status === 'error' && (
+            <p className="text-red-400 text-sm text-center mt-2">
+              Une erreur est survenue. Veuillez réessayer plus tard.
+            </p>
+          )}
+        </form>
+      </motion.div>
     </div>
   );
 }

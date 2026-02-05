@@ -1,147 +1,170 @@
 'use client';
 
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
-import { FaTools, FaRulerCombined, FaCogs, FaDraftingCompass, FaCheckCircle, FaObjectGroup } from 'react-icons/fa';
+import React from 'react';
+import { FaRulerCombined, FaCogs, FaDraftingCompass, FaCheckCircle, FaObjectGroup } from 'react-icons/fa';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 const LaboratoireDeMetrologie = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [hoveredCard, setHoveredCard] = useState(null);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
   const services = [
-   
-    { icon: <FaRulerCombined className="text-4xl text-red-600 mx-auto mb-4" />, title: "Inspection d'engrenage", description: "Étalonnage précis des instruments à cote variable et des étalons de référence.", link: '/engrenage', imgSrc: '/Engrenage.png' },
-    { icon: <FaCogs className="text-4xl text-red-600 mx-auto mb-4" />, title: "Vérification de moyens de production", description: "Vérification des formes, des positions et des états de surface.", link: '/production', imgSrc: '/moyens de production.jpg' },
-    { icon: <FaDraftingCompass className="text-4xl text-red-600 mx-auto mb-4" />, title: "Etat de surface et contour de profil", description: "Détecter les caractéristiques géométriques et les caractéristiques de surface des pièces.", link: '/surface', imgSrc: '/imgonline-com-ua-collage-B6xL8tvDBCD.jpg' },
-    { icon: <FaCheckCircle className="text-4xl text-red-600 mx-auto mb-4" />, title: "Pièces complexe", description: "Contrôle rigoureux des moyens de production pour une qualité optimale.", imgSrc: '/téléchargement2.jpg' ,link: '/complexe' },
-    { icon: <FaObjectGroup className="text-4xl text-red-600 mx-auto mb-4" />, title: "Pièces volumineuse", description: "Réalisation de rétro-conception et vérification de pièces volumineuses.", link: '/volumineuses', imgSrc: '/39-imageonline.co-merged.jpg' },
-    { icon: <FaObjectGroup className="text-4xl text-red-600 mx-auto mb-4" />, title: "Digitalisation 3D", description: "Réalisation de rétro-conception et vérification de pièces volumineuses.", link: '/Digitalisation', imgSrc: '/imgonline-com-ua-twotoone-Xqs0kucM0vXfxunV.jpg' },
+    { icon: <FaRulerCombined className="text-5xl text-red-500 mb-6" />, title: "Inspection d'engrenage", description: "Étalonnage précis des instruments à cote variable et des étalons de référence.", link: '/engrenage', imgSrc: '/Engrenage.png' },
+    { icon: <FaCogs className="text-5xl text-red-500 mb-6" />, title: "Vérification de moyens de production", description: "Vérification des formes, des positions et des états de surface.", link: '/production', imgSrc: '/moyens de production.jpg' },
+    { icon: <FaDraftingCompass className="text-5xl text-red-500 mb-6" />, title: "Etat de surface et contour de profil", description: "Détecter les caractéristiques géométriques et les caractéristiques de surface des pièces.", link: '/surface', imgSrc: '/imgonline-com-ua-collage-B6xL8tvDBCD.jpg' },
+    { icon: <FaCheckCircle className="text-5xl text-red-500 mb-6" />, title: "Pièces complexes", description: "Contrôle rigoureux des moyens de production pour une qualité optimale.", imgSrc: '/téléchargement2.jpg', link: '/complexe' },
+    { icon: <FaObjectGroup className="text-5xl text-red-500 mb-6" />, title: "Pièces volumineuses", description: "Réalisation de métrologie sur site pour des pièces de grandes dimensions.", link: '/volumineuses', imgSrc: '/39-imageonline.co-merged.jpg' },
+    { icon: <FaObjectGroup className="text-5xl text-red-500 mb-6" />, title: "Digitalisation 3D", description: "Numérisation haute précision pour la rétro-conception et le contrôle qualité.", link: '/Digitalisation', imgSrc: '/imgonline-com-ua-twotoone-Xqs0kucM0vXfxunV.jpg' },
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  };
+
   return (
-    <div className="bg-gradient-to-br from-[#b01614] via-gray-600 to-gray-900">
-      <div className="container mx-auto px-4 py-12">
-        {/* Image Card */}
-        <div
-          className={`relative bg-white/10 shadow-xl rounded-xl overflow-hidden transition-all duration-500 transform mb-8 ${isVisible ? 'scale-100' : 'scale-95'}`}
+    <div className="min-h-screen relative text-white font-sans selection:bg-red-500 selection:text-white overflow-hidden">
+      <div className="fixed inset-0 z-[-1] animated-gradient-bg opacity-30" />
+      <div className="fixed inset-0 z-[-1] particles-bg opacity-40" />
+
+      <div className="container mx-auto px-6 py-16">
+
+        {/* Hero Section */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative w-full h-[400px] mb-12 rounded-3xl overflow-hidden shadow-2xl border border-white/10 group"
         >
-
-
           <Image
             src="/Equipements-CTIME.jpg"
             alt="Laboratoire de Métrologie Dimensionnelle"
-            className="w-full h-[350px] object-cover"
-            width={1000}
-            height={250}
+            fill
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          {/* Translucent Banner Overlay */}
-          <div className="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center">
-            
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col items-center justify-end pb-12">
+            <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400 drop-shadow-sm text-center px-4">
+              Laboratoire de Métrologie Dimensionnelle
+            </h1>
+            <p className="text-lg md:text-xl text-gray-300 mt-4 max-w-3xl text-center px-4 font-light">
+              Garantissez la précision de vos mesures avec nos services d'étalonnage et de contrôle de haute technologie.
+            </p>
           </div>
-        </div>
+        </motion.div>
 
-        <h1 className={`text-5xl font-bold text-white drop-shadow-lg text-center transition-opacity duration-1000 delay-200 mb-6 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-          Laboratoire de Métrologie Dimensionnelle
-        </h1>
-        <p className="text-center text-lg text-gray-200 mb-8">
-          Vous souhaitez garantir la précision de vos mesures ? Notre laboratoire de métrologie dimensionnelle vous offre une gamme complète de services pour vérifier et certifier les dimensions de vos pièces et composants.
-        </p>
+        {/* Introduction */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+          className="max-w-5xl mx-auto space-y-12"
+        >
+          <motion.div variants={itemVariants} className="text-center">
+            <h2 className="text-3xl font-bold mb-6 text-red-400">L'Art de la Mesure Précise</h2>
+            <p className="text-gray-300 text-lg leading-relaxed">
+              La métrologie dimensionnelle est le pilier de la qualité industrielle. Elle assure la conformité, l'interchangeabilité et la performance de vos composants mécaniques.
+            </p>
+          </motion.div>
 
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-semibold text-white my-6 text-center">La métrologie dimensionnelle : l&apos;art de la mesure précise</h2>
-          <p className="text-lg text-gray-300 mb-4 text-center">
-            La métrologie dimensionnelle est essentielle pour assurer la conformité des dimensions des pièces, garantissant ainsi leur bon fonctionnement et leur interchangeabilité.
-          </p>
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Why Card */}
+            <motion.div variants={itemVariants} className="bg-white/5 backdrop-blur-lg border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors shadow-xl">
+              <h3 className="text-2xl font-bold text-white mb-6 border-b border-red-500/30 pb-4 inline-block">Pourquoi contrôler ?</h3>
+              <ul className="space-y-4">
+                {[
+                  { label: "Précision", text: "Des mesures exactes pour une qualité irréprochable." },
+                  { label: "Conformité", text: "Respect strict des normes et spécifications techniques." },
+                  { label: "Optimisation", text: "Identification des écarts pour améliorer vos processus." },
+                  { label: "Confiance", text: "Fiabilisation de vos produits finis auprès de vos clients." }
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start space-x-3">
+                    <span className="text-red-500 text-xl font-bold">•</span>
+                    <span className="text-gray-300"><strong className="text-white">{item.label} :</strong> {item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
 
-          <div
-            className={`bg-white/10 p-6 rounded-lg shadow-lg mb-6 transition-transform duration-300 ${hoveredCard === 'why' ? 'scale-105 shadow-red-500/50' : 'scale-100'}`}
-            onMouseEnter={() => setHoveredCard('why')}
-            onMouseLeave={() => setHoveredCard(null)}
-          >
-            <h3 className="text-2xl font-semibold text-white mb-4">Pourquoi réaliser des contrôles de métrologie dimensionnelle ?</h3>
-            <ul className="space-y-4">
-              <li className="flex items-center space-x-4">
-                <span className="text-red-500"><strong>•</strong></span>
-                <span className="text-gray-200"><strong>Précision :</strong> Assurer des mesures exactes pour une qualité optimale.</span>
-              </li>
-              <li className="flex items-center space-x-4">
-                <span className="text-red-500"><strong>•</strong></span>
-                <span className="text-gray-200"><strong>Conformité :</strong> Vérifier que les pièces respectent les normes et spécifications.</span>
-              </li>
-              <li className="flex items-center space-x-4">
-                <span className="text-red-500"><strong>•</strong></span>
-                <span className="text-gray-200"><strong>Amélioration continue :</strong> Identifier les écarts et optimiser les processus de fabrication.</span>
-              </li>
-              <li className="flex items-center space-x-4">
-                <span className="text-red-500"><strong>•</strong></span>
-                <span className="text-gray-200"><strong>Fiabilité :</strong> Renforcer la confiance dans les produits finis.</span>
-              </li>
-            </ul>
+            {/* Parameters Card */}
+            <motion.div variants={itemVariants} className="bg-white/5 backdrop-blur-lg border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors shadow-xl">
+              <h3 className="text-2xl font-bold text-white mb-6 border-b border-red-500/30 pb-4 inline-block">Paramètres Mesurés</h3>
+              <ul className="space-y-4">
+                <li className="flex items-start space-x-3">
+                  <span className="text-red-500 text-xl font-bold">•</span>
+                  <span className="text-gray-300"><strong className="text-white">Dimensions géométriques :</strong> Longueur, largeur, hauteur, angles.</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="text-red-500 text-xl font-bold">•</span>
+                  <span className="text-gray-300"><strong className="text-white">GD&T :</strong> Tolérancement dimensionnel et géométrique complet.</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="text-red-500 text-xl font-bold">•</span>
+                  <span className="text-gray-300"><strong className="text-white">États de surface :</strong> Analyse fine de la rugosité et de la texture.</span>
+                </li>
+              </ul>
+            </motion.div>
           </div>
+        </motion.div>
 
-          <div
-            className={`bg-white/10 p-6 rounded-lg shadow-lg transition-transform duration-300 ${hoveredCard === 'parameters' ? 'scale-105 shadow-red-500/50' : 'scale-100'}`}
-            onMouseEnter={() => setHoveredCard('parameters')}
-            onMouseLeave={() => setHoveredCard(null)}
-          >
-            <h3 className="text-2xl font-semibold text-white mb-4">Les paramètres mesurés</h3>
-            <ul className="space-y-4">
-              <li className="flex items-center space-x-4">
-                <span className="text-red-500"><strong>•</strong></span>
-                <span className="text-gray-200"><strong>Des dimensions : </strong> longueur, largeur, hauteur, angle …</span>
-              </li>
-              <li className="flex items-center space-x-4">
-                <span className="text-red-500"><strong>•</strong></span>
-                <span className="text-gray-200"><strong>Dimensionnement et tolérance géométriques ‘GD&T’ :</strong></span>
-                
-              </li>
-              <li className="flex items-center space-x-4">
-                <span className="text-red-500"><strong>•</strong></span>
-                <span className="text-gray-200"><strong>La rugosité (État de surface)</strong></span>
-              </li>
-            </ul>
+        {/* Services Grid */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+          className="mt-24"
+        >
+          <h2 className="text-4xl font-bold text-center mb-16 relative">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-500 to-white">Nos Services</span>
+            <div className="absolute w-24 h-1 bg-red-500 bottom-[-10px] left-1/2 transform -translate-x-1/2 rounded-full"></div>
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map(({ icon, title, description, link, imgSrc }, index) => (
+              <motion.div
+                key={index}
+                variants={itemVariants}
+                whileHover={{ y: -10 }}
+                className="group relative bg-gray-900/40 backdrop-blur-sm border border-white/5 rounded-2xl overflow-hidden shadow-lg transition-all hover:shadow-red-900/20 hover:border-red-500/30"
+              >
+                <div className="relative h-56 w-full overflow-hidden">
+                  <Image
+                    src={imgSrc}
+                    alt={title}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-80" />
+                </div>
+
+                <div className="p-8 relative">
+                  <div className="absolute -top-10 left-6 bg-gray-800 p-4 rounded-xl border border-white/10 shadow-lg group-hover:bg-red-600 transition-colors duration-300">
+                    {React.cloneElement(icon, { className: "text-3xl text-red-500 group-hover:text-white transition-colors" })}
+                  </div>
+
+                  <h3 className="text-xl font-bold text-white mt-4 mb-3 group-hover:text-red-400 transition-colors">{title}</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                    {description}
+                  </p>
+
+                  {link ? (
+                    <Link href={link} className="inline-flex items-center text-red-400 hover:text-white font-semibold transition-colors text-sm uppercase tracking-wider">
+                      En savoir plus <span className="ml-2">→</span>
+                    </Link>
+                  ) : (
+                    <span className="text-gray-500 text-sm uppercase tracking-wider cursor-not-allowed">Bientôt disponible</span>
+                  )}
+                </div>
+              </motion.div>
+            ))}
           </div>
-        </div>
+        </motion.div>
 
-        <h2 className="text-3xl font-semibold text-center text-white mb-25 my-20">Nos services</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 text-center">
-          {services.map(({ icon, title, description, link, imgSrc }, index) => (
-            <div
-              key={index}
-              className={`relative bg-white/10 shadow-xl rounded-xl overflow-hidden transition-all duration-500 transform ${hoveredIndex === index ? 'scale-105 shadow-red-500/50' : 'scale-100'}`}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <Image
-                src={imgSrc}
-                alt={title}
-                className="w-full h-48 object-cover"
-                width={300}
-                height={200}
-              />
-              <div className="p-6">
-                {link ? (
-                  <Link href={link}>
-                    <h3 className="text-xl font-semibold text-white hover:text-red-500 transition-colors duration-300">
-                      {title}
-                    </h3>
-                  </Link>
-                ) : (
-                  <h3 className="text-xl font-semibold text-white">{title}</h3>
-                )}
-                {icon}
-                <p className="text-gray-200 mt-3">{description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );

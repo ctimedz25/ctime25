@@ -1,229 +1,205 @@
 'use client';
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { motion, AnimatePresence } from "framer-motion";
+import { FiChevronLeft, FiChevronRight, FiArrowRight } from "react-icons/fi";
 
+const slides = [
+  {
+    image: "/visite.png",
+    title: "Visite pédagogique au CTIME",
+    category: "Éducation",
+    shortText: "Accueil d'un groupe d'étudiants de l'Institut d'Optique et de Mécanique de Précision pour une immersion technique.",
+    fullText: "Au programme : démonstrations d’essais mécaniques, étalonnage d’instruments de précision, métrologie appliquée et rétro-ingénierie. Une journée riche en échanges illustrant notre engagement à rapprocher le monde académique de l’univers industriel."
+  },
+  {
+    image: "/1730887992495-imageonline.co-merged.jpg",
+    title: "Inauguration FONDERIE EURO MOTEUR",
+    category: "Partenariat",
+    shortText: "Le CTIME, partenaire technique à l'inauguration du complexe FONDERIE EURO MOTEUR à Magra.",
+    fullText: "Le complexe est spécialisé dans la production de pièces pour divers véhicules industriels et engins, d'une capacité de 10 000 T/An. Équipé de machines de dernière génération, il emploie 200 salariés, majoritairement des jeunes."
+  },
+  {
+    image: "/ALGEST 2024.jpg",
+    title: "Participation à ALGEST 2024",
+    category: "Événement",
+    shortText: "Présence remarquée du CTIME au salon ALGEST 2024, carrefour de la sous-traitance industrielle.",
+    fullText: "Notre participation souligne notre rôle central dans l'écosystème industriel algérien, offrant des solutions de mesure et d'essais aux sous-traitants."
+  },
+  {
+    image: "/437523900_416316127824869_7814901483781890104_n-imageonline.co-merged.jpg",
+    title: "Programme PADICA",
+    category: "Coopération",
+    shortText: "Visite de travail des représentants de la Délégation de l'Union Européenne dans le cadre du programme PADICA.",
+    fullText: "Accompagnés par la Directrice Nationale du Programme, les représentants ont pu apprécier l'évolution technique et les capacités du centre."
+  },
+  {
+    image: "/IMG_3436-imageonline.co-merged.jpg",
+    title: "Formation Science des Matériaux",
+    category: "Formation",
+    shortText: "Session de formation organisée par le CTIME dans le cadre du programme PADICA à l'INPED Boumerdas.",
+    fullText: "Une session intitulée 'Introduction à la science des matériaux' qui s'est déroulée du 24 au 26 Décembre 2023, visant à renforcer les compétences techniques locales."
+  }
+];
 
-const detailsLink = "/Actualites";
-
-export function ModernCarousel() {
+export default function ModernCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [showFullText, setShowFullText] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
-  // Minimum swipe distance (in px)
-  const minSwipeDistance = 50;
-  
-  const slides = [
-{
-      image: "/visite.png",
-      title: " Visite pédagogique de l’Institut d’Optique et de Mécanique de Précision au CTIME",
-      shortText: "Nous avons eu le plaisir d’accueillir au CTIME un groupe d’étudiants accompagnés de leurs professeurs pour une visite technique immersive...",
-      fullText: "Au programme : démonstrations d’essais mécaniques, étalonnage d’instruments de précision, métrologie appliquée et rétro-ingénierie. Une journée riche en échanges et en découvertes, qui illustre parfaitement notre engagement à rapprocher le monde académique de l’univers industriel."
-    },
-    
-    {
-      image: "/1730887992495-imageonline.co-merged.jpg",
-      title: "Inauguration du complexe FONDERIE EURO MOTEUR",
-      shortText: "En date du 30 Octobre 2024 le CTIME a pris part en tant que partenaire technique, à l'inauguration du complexe FONDERIE EURO MOTEUR. Le complexe est spécialisé dans la production de pièces pour divers véhicules industriels et engins...",
-      fullText: "En date du 30 Octobre 2024 le CTIME a pris part en tant que partenaire technique à l'inauguration du complexe FONDERIE EURO MOTEUR au niveau de la zone industrielle de la commune de MAGRA - Wilaya de M'SILA. Le complexe est spécialisé dans la production de pièces pour divers véhicules industriels et engins, d'une capacité de 10 000 T/An et compte 200 salariés en majorité des jeunes. Le complexe est équipé de machines de production de dernière génération et d'un personnel technique."
-    },
-    {
-      image: "/ALGEST 2024.jpg",
-      title: "ALGEST 2024",
-      shortText: "",
-      fullText: ""
-    },
-    {
-      image: "/437523900_416316127824869_7814901483781890104_n-imageonline.co-merged.jpg",
-      title: "Programme PADICA",
-      shortText: "Dans le cadre du programme PADICA, une visite de travail a été effectuée au niveau du CTIME par les représentants de Délégation de l'Union Européenne accompagnée par la Directrice Nationale du Programme.",
-      fullText: "Dans le cadre du programme PADICA, une visite de travail a été effectuée au niveau du CTIME par les représentants de Délégation de l'Union Européenne accompagnée par la Directrice Nationale du Programme."
-    },
-    {
-      image: "/IMG_3436-imageonline.co-merged.jpg",
-      title: "Formation Introduction à la science des matériaux organisée",
-      shortText: "Première session de formation intitulée: Introduction à la science des matériaux organisée par le CTIME dans le cadre du programme PADICA au niveau de l'INPED Boumerdas qui se déroulera du 24 au 26 Décembre 2023.",
-      fullText: "Première session de formation intitulée: Introduction à la science des matériaux organisée par le CTIME dans le cadre du programme PADICA au niveau de l'INPED Boumerdas qui se déroulera du 24 au 26 Décembre 2023."
-    }
-  ];
+  const [direction, setDirection] = useState(0);
 
-  // Auto-advance slides
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!isHovering) {
-        setCurrentSlide((prev) => (prev + 1) % slides.length);
-      }
-    }, 4000); // Auto-advance every 4 seconds
-    
-    return () => clearInterval(interval);
-  }, [isHovering, slides.length]);
-
-  const goToSlide = (index) => {
-    setCurrentSlide(index);
-    setShowFullText(false);
-  };
-
-  const goToPreviousSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-    setShowFullText(false);
-  };
-
-  const goToNextSlide = () => {
+  const nextSlide = useCallback(() => {
+    setDirection(1);
     setCurrentSlide((prev) => (prev + 1) % slides.length);
-    setShowFullText(false);
-  };
+  }, []);
 
-  const toggleText = () => setShowFullText(!showFullText);
-  
-  // Touch handlers for mobile swipe
-  const onTouchStart = (e) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
-  };
+  const prevSlide = useCallback(() => {
+    setDirection(-1);
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  }, []);
 
-  const onTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-    
-    if (isLeftSwipe) {
-      goToNextSlide();
-    } else if (isRightSwipe) {
-      goToPreviousSlide();
+  useEffect(() => {
+    if (!isHovering) {
+      const interval = setInterval(nextSlide, 6000);
+      return () => clearInterval(interval);
     }
+  }, [isHovering, nextSlide]);
+
+  const variants = {
+    enter: (direction) => ({
+      x: direction > 0 ? '100%' : '-100%',
+      opacity: 0,
+      scale: 1.1
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      scale: 1,
+      transition: {
+        x: { type: "spring", stiffness: 300, damping: 30 },
+        opacity: { duration: 0.5 },
+        scale: { duration: 0.7 }
+      }
+    },
+    exit: (direction) => ({
+      x: direction < 0 ? '100%' : '-100%',
+      opacity: 0,
+      scale: 0.9,
+      transition: {
+        x: { type: "spring", stiffness: 300, damping: 30 },
+        opacity: { duration: 0.5 }
+      }
+    })
   };
 
   return (
-    <>
-      {/* Font declaration in the head */}
-      <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
-        
-        .carousel-container * {
-          font-family: 'Montserrat', sans-serif;
-        }
-      `}</style>
-      
-      {/* Centered carousel container with increased width */}
-      <div className="flex justify-center w-full px-4 my-8">
-  <div 
-    className="carousel-container relative overflow-hidden rounded-xl shadow-lg h-[300px] bg-gray-900 w-full max-w-5xl"
-    onMouseEnter={() => setIsHovering(true)}
-    onMouseLeave={() => setIsHovering(false)}
-    onTouchStart={onTouchStart}
-    onTouchMove={onTouchMove}
-    onTouchEnd={onTouchEnd}
-  >
-    {/* Main carousel slides */}
-    <div 
-      className="flex transition-transform duration-500 ease-in-out h-full"
-      style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-    >
-      {slides.map((slide, index) => (
-        <div key={index} className="min-w-full h-full relative">
-          <img
-            src={slide.image}
-            alt={slide.title}
-            className="w-full h-full object-cover"
-            loading={index === 0 ? "eager" : "lazy"}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-          {slide.title && (
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h2 className="text-2xl font-bold mb-2">{slide.title}</h2>
-              {slide.shortText && (
-                <div className={`transition-all duration-300 ${showFullText && currentSlide === index ? 'max-h-[300px]' : 'max-h-[80px] overflow-hidden'}`}>
-                  <p className="text-lg">
-                    {showFullText && currentSlide === index ? slide.fullText : slide.shortText}
+    <div className="w-full max-w-7xl mx-auto px-4 py-8">
+      <div
+        className="relative group h-[500px] md:h-[600px] rounded-[2rem] overflow-hidden shadow-2xl bg-black"
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
+      >
+        <AnimatePresence initial={false} custom={direction}>
+          <motion.div
+            key={currentSlide}
+            custom={direction}
+            variants={variants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="absolute inset-0"
+          >
+            {/* Background Image with Parallax-like movement */}
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url(${slides[currentSlide].image})` }}
+            />
+
+            {/* Overlays */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent hidden md:block" />
+
+            {/* Content Container */}
+            <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-16">
+              <div className="max-w-3xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3, duration: 0.6 }}
+                >
+                  <span className="inline-block px-4 py-1.5 rounded-full bg-red-600 text-white text-xs font-bold tracking-widest uppercase mb-4 shadow-lg shadow-red-600/30">
+                    {slides[currentSlide].category}
+                  </span>
+
+                  <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight drop-shadow-2xl">
+                    {slides[currentSlide].title}
+                  </h2>
+
+                  <p className="text-gray-200 text-lg md:text-xl mb-8 leading-relaxed max-w-2xl font-medium drop-shadow-lg">
+                    {slides[currentSlide].shortText}
                   </p>
-                  {slide.fullText !== slide.shortText && (
-                    <button
-                    onClick={() => router.push('/Actualites')}
-                    className="mt-2 text-blue-300 hover:text-blue-100 transition-colors"
-                  >
-                    Voir plus
-                  </button>
-                  
-                  )}
-                </div>
-              )}
+
+                  <div className="flex flex-wrap gap-4">
+                    <Link href="/Actualites">
+                      <button className="px-8 py-4 bg-white text-black font-bold rounded-2xl hover:bg-red-600 hover:text-white transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl flex items-center gap-2">
+                        En savoir plus <FiArrowRight className="text-xl" />
+                      </button>
+                    </Link>
+
+                    <button className="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/20 font-bold rounded-2xl hover:bg-white/20 transition-all duration-300">
+                      Nos activités
+                    </button>
+                  </div>
+                </motion.div>
+              </div>
             </div>
-          )}
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Navigation Controls */}
+        <div className="absolute bottom-8 right-8 md:bottom-16 md:right-16 flex items-center gap-4 z-20">
+          <button
+            onClick={prevSlide}
+            className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-red-600 hover:border-red-600 transition-all duration-300 group"
+          >
+            <FiChevronLeft className="text-2xl group-hover:-translate-x-1 transition-transform" />
+          </button>
+
+          <button
+            onClick={nextSlide}
+            className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-red-600 hover:border-red-600 transition-all duration-300 group"
+          >
+            <FiChevronRight className="text-2xl group-hover:translate-x-1 transition-transform" />
+          </button>
         </div>
-      ))}
+
+        {/* Progress Indicators */}
+        <div className="absolute bottom-8 left-8 md:bottom-16 md:left-16 flex gap-2 z-20">
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => {
+                setDirection(idx > currentSlide ? 1 : -1);
+                setCurrentSlide(idx);
+              }}
+              className="relative h-1.5 transition-all duration-500 rounded-full bg-white/20 overflow-hidden"
+              style={{ width: currentSlide === idx ? '60px' : '20px' }}
+            >
+              {currentSlide === idx && (
+                <motion.div
+                  initial={{ x: '-100%' }}
+                  animate={{ x: '0%' }}
+                  transition={{ duration: 6, ease: "linear" }}
+                  className="absolute inset-0 bg-red-600"
+                />
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
-
-    {/* Navigation Arrows */}
-    <button 
-      className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white p-2 rounded-full backdrop-blur-sm transition-all duration-200"
-      onClick={goToPreviousSlide}
-      aria-label="Previous slide"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19 12H5M5 12L12 19M5 12L12 5" />
-      </svg>
-    </button>
-    
-    <button 
-      className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white p-2 rounded-full backdrop-blur-sm transition-all duration-200"
-      onClick={goToNextSlide}
-      aria-label="Next slide"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 12H19M19 12L12 5M19 12L12 19" />
-      </svg>
-    </button>
-
-    {/* Slide indicators */}
-    <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-      {slides.map((_, index) => (
-        <button
-          key={index}
-          onClick={() => goToSlide(index)}
-          className={`w-3 h-3 rounded-full transition-all duration-300 ${
-            currentSlide === index 
-              ? 'bg-white w-8' 
-              : 'bg-white/50 hover:bg-white/70'
-          }`}
-          aria-label={`Go to slide ${index + 1}`}
-        />
-      ))}
-
-
-    </div>
-    
-  </div>
-
-  
-
-  {/* Button Under the Carousel (Left-Aligned) */}
-  
-
-</div>
-<div className="w-full flex justify-start px-4 mt-4">
-  <Link href="/Actualites">
-    <button 
-      className="bg-red-600 text-white px-6 py-2 rounded-lg shadow-md hover:bg-red-700 transition-all duration-300"
-    >
-      En savoir plus
-    </button>
-  </Link>
-</div>
-    </>
-
-    
   );
 }
 
 // For backward compatibility
 export const CarouselDefault = ModernCarousel;
-export default ModernCarousel;

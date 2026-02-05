@@ -2,14 +2,14 @@
 import Header from "./Header"
 import Footer from "./Footer"
 
-export default function Provider({children}) {
-  
-    return (
-      <>
-        <Header/>
+export default function Provider({ children }) {
 
-            {children}
-        <Footer/>
-      </>
-    )
-  }
+  return (
+    <>
+      <Header />
+
+      {children}
+      <Footer />
+    </>
+  )
+}

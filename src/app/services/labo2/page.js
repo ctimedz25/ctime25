@@ -1,8 +1,8 @@
 "use client";
+
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
-  FaTools,
   FaRulerCombined,
   FaCogs,
   FaDraftingCompass,
@@ -10,189 +10,199 @@ import {
   FaObjectGroup,
 } from "react-icons/fa";
 import Image from "next/image";
+import { motion } from "framer-motion";
 
-const LaboratoireDeMetrologie = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
+const LaboratoireMecanique = () => {
   const services = [
     {
-      icon: <FaRulerCombined className="text-4xl text-red-600 mx-auto mb-4" />,
+      icon: <FaRulerCombined className="text-5xl text-red-500 mb-6" />,
       title: "Essai de Traction",
-      description: "Essais spécifiques",
+      description: "Détermination de la limite d'élasticité, résistance à la rupture et allongement.",
       link: "/traction",
       imgSrc: "/IMG_4568.JPG",
     },
     {
-      icon: <FaCogs className="text-4xl text-red-600 mx-auto mb-4" />,
+      icon: <FaCogs className="text-5xl text-red-500 mb-6" />,
       title: "Essai de Dureté",
-      description: "Mesures spécifiques",
+      description: "Mesures précises de la dureté (Vickers, Brinell, Rockwell) sur divers matériaux.",
       imgSrc: "/IMG_4138.JPG",
       link: "/durete",
     },
     {
-      icon: <FaDraftingCompass className="text-4xl text-red-600 mx-auto mb-4" />,
+      icon: <FaDraftingCompass className="text-5xl text-red-500 mb-6" />,
       title: "Essai de Charpy",
-      description: "Analyse des performances sous chargement cyclique.",
+      description: "Évaluation de la résilience et de la résistance aux chocs à différentes températures.",
       imgSrc: "/Capture4.PNG",
       link: "/resilience",
     },
     {
-      icon: <FaCheckCircle className="text-4xl text-red-600 mx-auto mb-4" />,
+      icon: <FaCheckCircle className="text-5xl text-red-500 mb-6" />,
       title: "Essai de Fatigue",
-      description: "Mesure de la ténacité à l'impact.",
+      description: "Analyse de la durée de vie et de l'endurance sous contraintes cycliques.",
       imgSrc: "/IMG_4413.JPG",
       link: "/nav",
     },
     {
-      icon: <FaObjectGroup className="text-4xl text-red-600 mx-auto mb-4" />,
+      icon: <FaObjectGroup className="text-5xl text-red-500 mb-6" />,
       title: "Essai de Flexion",
-      description: "Analyse de la résistance à la flexion.",
+      description: "Test de résistance à la flexion 3 points et 4 points pour matériaux rigides.",
       link: "/flexion",
       imgSrc: "/Flexion.JPG",
     },
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  };
+
   return (
-    <div className="bg-gradient-to-br from-[#b01614] via-gray-600 to-gray-900 
-                 bg-gradient-lg animate-watery">
-      {/* Image de fond */}
-      <div
-          className={`relative bg-white/10 shadow-xl rounded-xl overflow-hidden transition-all duration-500 transform mb-8 ${isVisible ? 'scale-100' : 'scale-95'}`}
+    <div className="min-h-screen relative text-white font-sans selection:bg-red-500 selection:text-white overflow-hidden">
+      <div className="fixed inset-0 z-[-1] animated-gradient-bg opacity-30" />
+      <div className="fixed inset-0 z-[-1] particles-bg opacity-40" />
+
+      <div className="container mx-auto px-6 py-16">
+
+        {/* Hero Section */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative w-full h-[400px] mb-12 rounded-3xl overflow-hidden shadow-2xl border border-white/10 group"
         >
-        <Image
-          src="/canva.png"
-          alt="Laboratoire d'essais mecaniques'"
-          className="w-full h-[350px] object-cover"
-            width={1000}
-            height={250}
+          <Image
+            src="/canva.png"
+            alt="Laboratoire d'essais mécaniques"
+            fill
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col items-center justify-end pb-12">
+            <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400 drop-shadow-sm text-center px-4">
+              Laboratoire d'Essais <span className="text-red-500">Mécaniques</span>
+            </h1>
+            <p className="text-lg md:text-xl text-gray-300 mt-4 max-w-3xl text-center px-4 font-light">
+              Explorez les limites de la matière. Traction, fatigue, dureté : nous caractérisons la résistance de vos matériaux.
+            </p>
+          </div>
+        </motion.div>
 
-        />
-        <div className="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center">
-            
-            </div>
+        {/* Introduction */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+          className="max-w-5xl mx-auto space-y-12"
+        >
+          <motion.div variants={itemVariants} className="text-center">
+            <h2 className="text-3xl font-bold mb-6 text-red-400">Comprendre le Comportement des Matériaux</h2>
+            <p className="text-gray-300 text-lg leading-relaxed">
+              Les essais mécaniques sont indispensables pour valider vos choix de matériaux, assurer la sécurité des structures et innover dans vos conceptions.
+            </p>
+          </motion.div>
+
+          {/* Why & Parameters Grid */}
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Why Card */}
+            <motion.div variants={itemVariants} className="bg-white/5 backdrop-blur-lg border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors shadow-xl">
+              <h3 className="text-2xl font-bold text-white mb-6 border-b border-red-500/30 pb-4 inline-block">Objectifs des Essais</h3>
+              <ul className="space-y-4">
+                {[
+                  { label: "Sécurité", text: "Prévenir les ruptures et garantir la fiabilité." },
+                  { label: "R & D", text: "Développer de nouveaux matériaux plus performants." },
+                  { label: "Qualité", text: "Valider la conformité aux normes internationales." },
+                  { label: "Conception", text: "Optimiser le dimensionnement des pièces." }
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start space-x-3">
+                    <span className="text-red-500 text-xl font-bold">•</span>
+                    <span className="text-gray-300"><strong className="text-white">{item.label} :</strong> {item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            {/* Parameters Card */}
+            <motion.div variants={itemVariants} className="bg-white/5 backdrop-blur-lg border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors shadow-xl">
+              <h3 className="text-2xl font-bold text-white mb-6 border-b border-red-500/30 pb-4 inline-block">Propriétés Mesurées</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  "Limite élastique", "Résistance à la rupture",
+                  "Allongement %", "Module d'Young",
+                  "Dureté (HV, HB, HRC)", "Résilience (KCU/KCV)",
+                  "Endurance en fatigue", "Ténacité (K1C)"
+                ].map((param, idx) => (
+                  <div key={idx} className="flex items-center space-x-2">
+                    <div className="h-2 w-2 bg-red-500 rounded-full"></div>
+                    <span className="text-gray-300 text-sm">{param}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Services Grid */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+          className="mt-24"
+        >
+          <h2 className="text-4xl font-bold text-center mb-16 relative">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-500 to-white">Nos Tests & Essais</span>
+            <div className="absolute w-24 h-1 bg-red-500 bottom-[-10px] left-1/2 transform -translate-x-1/2 rounded-full"></div>
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center md:text-left">
+            {services.map(({ icon, title, description, link, imgSrc }, index) => (
+              <motion.div
+                key={index}
+                variants={itemVariants}
+                whileHover={{ y: -10 }}
+                className="group relative bg-gray-900/40 backdrop-blur-sm border border-white/5 rounded-2xl overflow-hidden shadow-lg transition-all hover:shadow-red-900/20 hover:border-red-500/30"
+              >
+                <div className="relative h-56 w-full overflow-hidden">
+                  <Image
+                    src={imgSrc}
+                    alt={title}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-80" />
+                </div>
+
+                <div className="p-8 relative">
+                  <div className="absolute -top-10 left-6 bg-gray-800 p-4 rounded-xl border border-white/10 shadow-lg group-hover:bg-red-600 transition-colors duration-300">
+                    {React.cloneElement(icon, { className: "text-3xl text-red-500 group-hover:text-white transition-colors" })}
+                  </div>
+
+                  <h3 className="text-xl font-bold text-white mt-4 mb-3 group-hover:text-red-400 transition-colors">{title}</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                    {description}
+                  </p>
+
+                  {link ? (
+                    <Link href={link} className="inline-flex items-center text-red-400 hover:text-white font-semibold transition-colors text-sm uppercase tracking-wider">
+                      En savoir plus <span className="ml-2">→</span>
+                    </Link>
+                  ) : (
+                    <span className="text-gray-500 text-sm uppercase tracking-wider cursor-not-allowed">Bientôt disponible</span>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
       </div>
-
-      {/* Contenu principal */}
-      <div
-  className={`container mx-auto px-6 py-16 transition-opacity duration-1000 delay-500 ${
-    isVisible ? "opacity-100" : "opacity-0"
-  }`}
->
-  {/* Hero Section */}
-  <div className="text-center">
-    <h1 className="text-5xl font-extrabold text-white drop-shadow-lg ">
-      Laboratoire d'essais <span className="text-red-500"> Mécaniques</span>
-    </h1>
-    <p className="text-lg text-gray-200 mt-4 max-w-3xl mx-auto leading-relaxed">
-      Vous souhaitez connaître les limites de vos matériaux ? Notre laboratoire vous propose une gamme complète de tests pour évaluer la résistance, la dureté, la fatigue et bien d'autres propriétés.
-    </p>
-</div>
-
-  {/* Section Explication */}
-  <div className="mt-12 flex flex-col items-center text-center">
-  <div className="max-w-4xl">
-    <h2 className="text-3xl font-bold text-white my-6">
-       Les essais mécaniques : exploration des propriétés des matériaux
-    </h2>
-    <p className="text-lg text-gray-300 leading-relaxed">
-      Les essais mécaniques sont cruciaux pour évaluer la résistance, la déformabilité et le comportement d'un matériau lors de différentes sollicitations.
-    </p>
-
-    <h3 className="text-2xl font-semibold text-white mt-6">
-  Pourquoi réaliser des essais mécaniques ?
-</h3>
-<ul className="flex flex-col items-center text-gray-200 mt-4 space-y-2">
-  {[
-    { emoji: "", text: "Sécurité :", desc: "Garantir la fiabilité des structures et produits." },
-    { emoji: "", text: "Conception :", desc: "Optimiser la conception des pièces et structures." },
-    { emoji: "", text: "Contrôle qualité :", desc: "Assurer la conformité des matériaux." },
-    { emoji: "", text: "Recherche et développement :", desc: "Améliorer les performances des matériaux." }
-  ].map(({ emoji, text, desc }, index) => (
-    <li
-      key={index}
-      className="inline-flex w-fit py-3 px-4 bg-white/10 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-red-500/50"
-    >
-      {emoji} <strong>{text}</strong> {desc}
-    </li>
-  ))}
-</ul>
-
-<h3 className="text-2xl font-semibold text-white mt-8"> Les paramètres mesurés</h3>
-<ul className="flex flex-col items-center text-gray-200 mt-4 space-y-2">
-  {[
-    { emoji: "", text: "Limite élastique :", desc: "Contraintes maximales sans déformation permanente." },
-    { emoji: "", text: "Résistance à la traction :", desc: "Contraintes maximales avant rupture." },
-    { emoji: "", text: "Allongement à la rupture :", desc: "Augmentation de longueur à la rupture." },
-    { emoji: "", text: "Module d'Young :", desc: "Rigidité du matériau." },
-    { emoji: "", text: "Dureté :", desc: "Résistance à la pénétration." },
-    { emoji: "", text: "Fatigue :", desc: "Rupture sous charge répétée." },
-    { emoji: "", text: "Ténacité :", desc: "Résistance à la propagation d'une fissure." },
-    { emoji: "", text: "", desc: "Sensibilité d'un matériau à la température." },
-    { emoji: "", text: "", desc: "Propriétés d'un matériau composite ou d'un assemblage." }
-  ].map(({ emoji, text, desc }, index) => (
-    <li
-      key={index}
-      className="inline-flex w-fit py-3 px-4 bg-white/10 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-red-500/50"
-    >
-      {emoji} <strong>{text}</strong> {desc}
-    </li>
-  ))}
-</ul>
-
-  </div>
-</div>
-
-
-
-
-  {/* Services */}
-  <h2 className="text-3xl font-bold text-center text-white mt-16">Nos services</h2>
-  <div className="flex justify-center">
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-10 justify-center">
-    {services.map(({ icon, title, description, link, imgSrc }, index) => (
-      <div
-        key={index}
-        className={`relative bg-white/10  shadow-xl rounded-xl overflow-hidden transition-all duration-500 transform ${
-          hoveredIndex === index ? "scale-105 shadow-red-500/50" : "scale-100"
-        }`}
-        onMouseEnter={() => setHoveredIndex(index)}
-        onMouseLeave={() => setHoveredIndex(null)}
-      >
-        <Image
-          src={imgSrc}
-          alt={title}
-          className="w-full h-48 object-cover"
-          width={300}
-          height={200}
-        />
-        <div className="p-6 text-center">
-          {link ? (
-            <Link href={link}>
-              <h3 className="text-xl font-semibold text-white hover:text-red-500 transition-colors duration-300">
-                {title}
-              </h3>
-            </Link>
-          ) : (
-            <h3 className="text-xl font-semibold text-white">{title}</h3>
-          )}
-          {icon}
-          <p className="text-gray-200 mt-3">{description}</p>
-        </div>
-      </div>
-    ))}
-  </div>
-</div>
-
-
-</div>
-
     </div>
   );
 };
 
-export default LaboratoireDeMetrologie;
+export default LaboratoireMecanique;

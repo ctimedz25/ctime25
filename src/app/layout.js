@@ -22,7 +22,7 @@ const geistMono = localFont({
 
 export const metadata = {
   title: "Ctime.dz",
-  
+
   description: "Les labo mecaniques",
 };
 
@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Provider>
-        {children}
+          {children}
         </Provider>
       </body>
     </html>
