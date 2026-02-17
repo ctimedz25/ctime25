@@ -98,7 +98,7 @@ export default function PresentationCTIME() {
           className="lg:col-span-4 p-10 bg-gradient-to-br from-red-600/20 to-red-800/20 backdrop-blur-xl rounded-[2.5rem] border border-red-500/20 shadow-2xl flex flex-col justify-center"
         >
           <h2 className="text-2xl md:text-3xl font-black text-white mb-6 flex items-center gap-4">
-            <FiTrendingUp className="text-red-400" /> Vision 2026
+            <FiTrendingUp className="text-red-400" />Notre Vision
           </h2>
           <div className="space-y-6">
             <div className="p-6 rounded-2xl bg-white/10 border border-white/10">

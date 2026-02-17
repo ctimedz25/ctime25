@@ -170,18 +170,18 @@ export default function QualityPolicy() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex flex-col items-center mt-12 py-10"
+          className="flex flex-col items-center mt-0 py-10"
         >
-          <div className="h-px w-24 bg-gradient-to-r from-transparent via-red-500 to-transparent mb-8" />
           <div className="text-center group cursor-default">
             <motion.div
               whileHover={{ scale: 1.05 }}
               className="px-8 py-4 rounded-3xl bg-white/5 border border-white/10 hover:border-red-500/50 transition-all shadow-xl"
             >
-              <span className="block text-gray-500 text-sm font-bold uppercase tracking-[0.2em] mb-1">Approuvé par</span>
               <span className="text-2xl font-black text-white tracking-tight">Directeur Général</span>
             </motion.div>
           </div>
+          <div className="h-px w-24 bg-gradient-to-r from-transparent via-red-500 to-transparent mt-8" />
+
         </motion.div>
 
       </div>
